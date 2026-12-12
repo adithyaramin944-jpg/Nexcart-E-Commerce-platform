@@ -1,72 +1,51 @@
-# Nexcart - Fullstack E-Commerce Platform
+# Nexcart — Full-Stack E-Commerce Platform
 
-Welcome to the Nexcart E-Commerce project! This guide will walk you through exactly how to start the application from scratch for your presentation.
-
-## Prerequisites
-Ensure you have the following installed on your system:
-- **Java 17+**
-- **Node.js**
-- **MySQL Server 8.0+**
-- **Eclipse IDE** (or another Java IDE)
+Nexcart is an end-to-end full-stack e-commerce web application built with a **Java** backend, **React (Vite + Tailwind CSS)** frontend, and **MySQL** relational database. It supports user authentication, product browsing and filtering, shopping cart state management, checkout workflows, and order history tracking.
 
 ---
 
-## 🗄️ Step 1: Start the MySQL Database
-
-Your Spring Boot backend connects to a local MySQL database. 
-Since you are on Windows, MySQL runs as a background service and usually starts automatically when you turn on your PC.
-
-**To verify or manually start the database:**
-1. Press `Win + R` on your keyboard, type `services.msc`, and hit Enter.
-2. Scroll down the list of services to find **`MySQL80`** (or just `MySQL`).
-3. Check the "Status" column. If it says **Running**, you are good to go!
-4. If it is blank or stopped, right-click it and select **Start**.
-
-*Note: The application is configured to connect using the username `root` and password `root`. It will automatically create the `ecommerce` database if it doesn't exist.*
+## Key Features
+* **User Authentication & Authorization:** Secure user registration, login, and session/token-based route protection.
+* **Product Catalog & Search:** Dynamic product listing, category navigation, and detailed product views.
+* **Shopping Cart & Checkout:** Real-time cart updates (add, remove, quantity adjustment) persisted across sessions and integrated with order placement.
+* **Order Management:** Complete checkout pipeline and user order history tracking.
+* **RESTful API Architecture:** Clean separation between the React client and Java REST backend services.
 
 ---
 
-## ⚙️ Step 2: Start the Java Backend
-
-The easiest way to run the backend is through your IDE, as it handles the Maven dependencies automatically.
-
-### Running via Eclipse IDE
-1. Open **Eclipse IDE**.
-2. If the project isn't open, go to `File > Import > Maven > Existing Maven Projects` and select the `backend` folder.
-3. In the **Package Explorer** on the left side, expand the `backend` project.
-4. Navigate to `src/main/java` -> `com.ecommerce.backend`.
-5. Right-click on the `BackendApplication.java` file.
-6. Select **Run As > Java Application**.
-7. Wait for the Eclipse Console at the bottom to say `Started BackendApplication in X seconds`. 
-
-*(The backend API is now running on `http://localhost:8080`)*
+## Tech Stack
+* **Frontend:** React, Vite, Tailwind CSS, JavaScript (ES6+), Axios
+* **Backend:** Java 17+, Maven, RESTful APIs
+* **Database:** MySQL 8.0+
 
 ---
 
-## 🌐 Step 3: Start the React Frontend
+## System Architecture & Database Design
 
-The frontend must be started from the command line.
+### High-Level Design (HLD)
+![High-Level Design](Nexcart_HLD.jpg)
 
-1. Open a new terminal window (PowerShell or Command Prompt).
-2. Navigate to your project's frontend directory:
-   ```powershell
-   cd c:\Users\Adithya\OneDrive\Desktop\intern-proj\frontend
-   ```
-3. *(Only needed if you haven't run it in a while)* Install the required Node packages:
-   ```powershell
-   npm install
-   ```
-4. Start the Vite development server:
-   ```powershell
-   npm run dev
-   ```
-5. The terminal will print a local URL, typically **`http://localhost:5173/`**. 
-6. Copy that link into your web browser or `Ctrl + Click` it to view the live application!
+### Low-Level Design (LLD)
+![Low-Level Design](Nexcart_LLD.jpg)
+
+### Entity-Relationship (ER) Diagram
+![ER Diagram](Nexcart_ER_Diagram.jpg)
 
 ---
 
-### Troubleshooting
-- **Frontend says "Registration failed" or doesn't load products:** Your backend server is offline or crashed. Check the Eclipse console.
-- **Backend crashes with `Access denied for user 'root'@'localhost'`:** Open `backend/src/main/resources/application.properties` and change the password from `root` to your actual MySQL password.
-
-🎉 **You are all set for your presentation! Good luck!**
+## Project Structure
+```text
+Nexcart-E-Commerce-platform/
+├── backend/                  # Java REST API backend & Maven configuration
+│   └── src/main/
+│       ├── java/             # Controllers, Services, Models & Data Access
+│       └── resources/        # Application & database configuration
+├── frontend/                 # React + Vite + Tailwind CSS client
+│   └── src/
+│       ├── components/       # Reusable UI components (Navbar, ProductCard, CartItem)
+│       ├── context/          # Global state management (AuthContext, CartContext)
+│       ├── pages/            # Application views (Home, ProductDetail, Cart, Checkout, OrderHistory)
+│       └── services/         # API integration layer
+├── Nexcart_HLD.jpg           # High-Level Architecture Diagram
+├── Nexcart_LLD.jpg           # Low-Level Component Diagram
+└── Nexcart_ER_Diagram.jpg    # MySQL Database Schema Diagram
